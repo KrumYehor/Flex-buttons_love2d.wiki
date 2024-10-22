@@ -98,6 +98,11 @@ end)
 ```
 
 ### Click & Release Callbacks
+### Important Reminder
+
+**Do not call the `click` (border) without a corresponding `release` (border).** 
+
+Failing to do so will lead to errors, and the two functions will not work properly without each other.
 
 #### BorderClick
 
