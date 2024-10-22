@@ -106,140 +106,105 @@ local newPoly = button:newPoly(x, y, vertex_table)
             @return number: 1 for rectangle, 2 for circle, 3 for polygon.
         ]]
         button:getType()
-       --[[
-            Gets id of the button.
-            @return number
-        ]]
-        button:getID()
+### Button ID and Layer Methods
 
-        --[[
-            Gets the layer number where the button is located.
-            @return number: the layer number of the button.
-        ]]
-        button:getLayer()
+#### `button:getID()`
+Gets the ID of the button.
+- **Returns**: `number` - The button's unique identifier.
 
-        -- Position Methods
+#### `button:getLayer()`
+Gets the layer number where the button is located.
+- **Returns**: `number` - The layer number of the button.
 
-        --[[
-            Gets the current position of the button.
-            @return table: {x = number, y = number} representing the button's position.
-        ]]
-        button:getPosition()
 
-        --[[
-            Sets the position of the button.
-            @param x number: the new x-coordinate.
-            @param y number: the new y-coordinate.
-        ]]
-        button:setPosition(x, y)
+### Position Methods
 
-        -- Individual X and Y Coordinate Methods
+#### `button:getPosition()`
+Gets the current position of the button.
+- **Returns**: `table` - `{x = number, y = number}` representing the button's position.
 
-        --[[
-            Sets the x-coordinate of the button.
-            @param x number: the new x-coordinate.
-        ]]
-        button:setX(x)
+#### `button:setPosition(x, y)`
+Sets the position of the button.
+- **Parameters**: 
+  - `x` (`number`): The new x-coordinate.
+  - `y` (`number`): The new y-coordinate.
 
-        --[[
-            Gets the x-coordinate of the button.
-            @return number: the current x-coordinate of the button.
-        ]]
-        button:getX()
 
-        --[[
-            Sets the y-coordinate of the button.
-            @param y number: the new y-coordinate.
-        ]]
-        button:setY(y)
+### Individual X and Y Coordinate Methods
 
-        --[[
-            Gets the y-coordinate of the button.
-            @return number: the current y-coordinate of the button.
-        ]]
-        button:getY()
+#### `button:setX(x)`
+Sets the x-coordinate of the button.
+- **Parameters**: 
+  - `x` (`number`): The new x-coordinate.
 
-        -- Vertex Methods
+#### `button:getX()`
+Gets the x-coordinate of the button.
+- **Returns**: `number` - The current x-coordinate of the button.
 
-        --[[
-            Gets the vertices of the button (for polygon types).
-            @return table: a table containing the vertices of the button.
-        ]]
-        button:getVertex()
+#### `button:setY(y)`
+Sets the y-coordinate of the button.
+- **Parameters**: 
+  - `y` (`number`): The new y-coordinate.
 
-        --[[
-            Sets the vertices of the button (for polygon types).
-            @param vertex table: a table containing the new vertices for the button.
-        ]]
-        button:setVertex(vertex)
+#### `button:getY()`
+Gets the y-coordinate of the button.
+- **Returns**: `number` - The current y-coordinate of the button.
 
-        -- Size Methods
 
-        --[[
-            Gets the size of the button.
-            @return table: {width = number, height = number} representing the button's size.
-        ]]
-        button:getSize()
+### Vertex Methods
 
-        --[[
-            Sets the size of the button.
-            @param w number: the new width.
-            @param h number: the new height.
-        ]]
-        button:setSize(w, h)
+#### `button:getVertex()`
+Gets the vertices of the button (for polygon types).
+- **Returns**: `table` - A table containing the vertices of the button.
 
-        -- Height and Width Methods
+#### `button:setVertex(vertex)`
+Sets the vertices of the button (for polygon types).
+- **Parameters**: 
+  - `vertex` (`table`): A table containing the new vertices for the button.
 
-        --[[
-            Gets the height of the button.
-            @return number: the current height of the button.
-        ]]
-        button:getHeight()
 
-        --[[
-            Sets the height of the button.
-            @param h number: the new height.
-        ]]
-        button:setHeight(h)
+### Size Methods
 
-        --[[
-            Gets the width of the button.
-            @return number: the current width of the button.
-        ]]
-        button:getWidth()
+#### `button:getSize()`
+Gets the size of the button.
+- **Returns**: `table` - `{width = number, height = number}` representing the button's size.
 
-        --[[
-            Sets the width of the button.
-            @param w number: the new width.
-        ]]
-        button:setWidth(w)
+#### `button:setSize(w, h)`
+Sets the size of the button.
+- **Parameters**: 
+  - `w` (`number`): The new width.
+  - `h` (`number`): The new height.
 
-        -- Radius Methods (for circular buttons)
 
-        --[[
-            Gets the radius of the button (for circular types).
-            @return number: the current radius of the button.
-        ]]
-        button:getRadius()
+### Height and Width Methods
 
-        --[[
-            Sets the radius of the button (for circular types).
-            @param r number: the new radius.
-        ]]
-        button:setRadius(r)
+#### `button:getHeight()`
+Gets the height of the button.
+- **Returns**: `number` - The current height of the button.
 
-        -- Enable/Disable Methods
+#### `button:setHeight(h)`
+Sets the height of the button.
+- **Parameters**: 
+  - `h` (`number`): The new height.
 
-        --[[
-            Disables  all buttons
-            This will turn off hover and clicked states, 
-            and will call UnHover if some button currently has a hover state active.
-        ]]
-        button:disable()
+#### `button:getWidth()`
+Gets the width of the button.
+- **Returns**: `number` - The current width of the button.
 
-        --[[
-            Enables all buttons
-        ]]
-        button:enable()
+#### `button:setWidth(w)`
+Sets the width of the button.
+- **Parameters**: 
+  - `w` (`number`): The new width.
 
-        -- Point Checking Methods
+
+### Radius Methods (for circular buttons)
+
+#### `button:getRadius()`
+Gets the radius of the button (for circular types).
+- **Returns**: `number` - The current radius of the button.
+
+#### `button:setRadius(r)`
+Sets the radius of the button (for circular types).
+- **Parameters**: 
+  - `r` (`number`): The new radius.
+
