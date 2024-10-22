@@ -23,7 +23,7 @@ button:del()
 
 Each button has the following properties:
 
-- **BORDER STATES**: Works only if the button has one of the border callbacks.
+- **STATES**: Works only if the button has one of the state-related callbacks.
 
 - **IsBorderDown**: A table indicating the pressed state of the button's border.
   - `[1]`: State for the left border (0 = not pressed, 1 = pressed)
@@ -63,13 +63,6 @@ Each button has the following properties:
   - `1`: Rectangle
   - `2`: Circle
   - `3`: Polygon
-
-
-
-
--- Important: Callbacks will not function unless updateMain() is invoked.
--- In every callback, the button object is accessible as 'self'. you also can access the main table by using self.buttons  (self.buttons == buttons)
--- Note: The 'xm' and 'ym' values are already scaled and translated, so they will always work correctly.
 
 
 ### Button State Management Methods
@@ -160,7 +153,7 @@ Sets the vertices of the button (for polygon types).
   - `vertex` (`table`): A table containing the new vertices for the button.
 
 
-### Size Methods
+### Size Methods for polygons
 
 #### `button:getSize()`
 Gets the size of the button.
@@ -173,7 +166,7 @@ Sets the size of the button.
   - `h` (`number`): The new height.
 
 
-### Height and Width Methods
+### Height and Width Methods for rectangles
 
 #### `button:getHeight()`
 Gets the height of the button.
