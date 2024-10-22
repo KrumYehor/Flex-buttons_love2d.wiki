@@ -48,7 +48,7 @@ Scaling and translating affect all buttons across all layers.
 #### Example
 
 ```lua
-local btns = require("libs.buttons.buttons") -- loading library to table\
+local buttons = require("libs.buttons.buttons") -- loading library to table\
 
 function love.load()
 buttons:toggleDebug() -- several calls because debug has multiply states
