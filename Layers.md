@@ -37,8 +37,8 @@ Active layers are used when creating new buttons.
   Sets (and creates if necessary) the active layer by ID. Default is 1.
 #### Example
 
-lua
-```
+
+```lua
 local buttons = require("libs.buttons.buttons") -- loading library to table
 local circle_button
 
