@@ -23,4 +23,20 @@
     -- to account for scaling or translation relative to the window.
     button:isPointInBody(xm, ym, notScaleTranslate)
 
+---------------------
+-- Check is button has some type of fucntion
+---------------------
+-- is button has functions that realted to border :bool
+---@return boolean
+function buttons.methods:hasBorderCallback()
+    if (self.BorderUnHover or  self.WhileBorderHover or  self.BorderHover or self.ClickBorder or self.WhileBorderPressed  or self.ReleaseBorder or self.Scroll ) then return true end
+end
+-- is button has funcs like hover unhover clicks that related to button body :bool
+---@return boolean
+function buttons.methods:hasBodyCallback()
+    if (self.UnHover or  self.WhileHover or  self.BorderHover  or  self.Hover or self.Click  or self.WhilePressed or self.Release) then
+        return true
+    end-- while pressed 
+end
+
 ----------
