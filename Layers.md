@@ -39,79 +39,115 @@ Active layers are used when creating new buttons.
 
 
 ```lua
-local buttons = require("libs.buttons.buttons") -- loading library to table
-local circle_button
+### Button Layer Management
 
+Button layers allow you to manage groups of buttons. Each layer is essentially a list where the key is the button ID and the value is the button object. Below are functions to enable, disable, retrieve, and manage layers.
+
+The `layers` table looks like `{layer_id = { btn_object, btn_object... }, layer_id = { btn_object, btn_object... }, ... }`
+
+---
+
+#### Disable and Enable All Buttons in a Layer
+
+- `buttons:disableLayer(layerNumber)`  
+  Disables all buttons in the specified layer.
+
+- `buttons:enableLayer(layerNumber)`  
+  Enables all buttons in the specified layer.
+
+- `buttons:getLayers()`  
+  Retrieves a table of all layers with buttons.
+
+- `buttons:getLayerByID(layerID)`  
+  Retrieves a layer table like `{ btn_object, btn_object... }`.
+
+- `buttons:checkLayer(layerID)`  
+  Checks if the specified layer exists.
+
+- `buttons:delLayer(layerID)`  
+  Deletes the specified layer.
+
+#### Active Layer Management
+
+Active layers are used when creating new buttons.
+
+- `buttons:getCurrentLayerID()`  
+  Retrieves the active layer ID.
+
+- `buttons:setLayer(layerID)`  
+  Sets (and creates if necessary) the active layer by ID. Default is 1.
+#### Example
+
+
+```lua
+local buttons = require("libs.buttons.buttons") -- loading library to table\
+local circle_button
 function love.load()
   buttons:toggleDebug()
 
-  -- Create a button in layer 2
-  buttons:setLayer(2)
-  buttons:newCircle(350, 200, 40)
+  buttons:setLayer(2) -- layer where button will create 
 
-  -- Create a button in layer 1
-  buttons:setLayer(1)
+  buttons:newCircle(350,200,40)
+
+  buttons:setLayer(1) -- layer where button will create 
+
   print(buttons:getCurrentLayerID()) -- 1
-  circle_button = buttons:newCircle(250, 200, 40)
-  
-  -- Disable layer 1, blocking interaction with buttons in this layer
-  buttons:disableLayer(1)
-end
+  circle_button = buttons:newCircle(250,200,40)
+  buttons:disableLayer(1) -- disable layer one so circle become blocked 
 
+end
 function love.update(dt)
-  buttons:updateMain() -- Update so hover and click detection work
+  buttons:updateMain() -- uppdate so hover will work
 
-  local layers = buttons:getLayers() -- Get all layers
-  local id = circle_button:getID() -- Get the button's ID
+  local layers =  buttons:getLayers() -- getting all all layers
+  local id = circle_button:getID() -- gettin button id 
 
-  -- Modify the button's X position in layer 1 if it exists
-  if layers[1] then
+  -- just to show that layer it is a table of buttons objects you can do it with circle_button
+  if  layers[1] then
     local button = layers[1][id]
-    button:setX(button:getX() + 0.5)
+    button :setX( button :getX()+0.5) -- find button in layer and changing it  x 
   end
 
-  -- Press 'e' to enable layer 2
+  -- press "e" to enable button
   if love.keyboard.isDown("e") then
-    buttons:enableLayer(2)
-  end
+    buttons:enableLayer(2) -- right circle active again
 
-  -- Press 'd' to disable layer 2
+  end
+  -- press "d" to disable button
   if love.keyboard.isDown("d") then
-    buttons:disableLayer(2)
+    buttons:disableLayer(2) -- right circle inactive 
   end
-
-  -- Press 'v' to move the button in layer 1 to the right
+  -- press "v" to move button
   if love.keyboard.isDown("v") then
-    local layer = buttons:getLayerByID(1)
-    layer[id]:setX(layer[id]:getX() + 5)
+    local layer = buttons:getLayerByID(1) -- get layer 
+    local id = circle_button:getID() -- gettin button id 
+    -- just to show that layer it is a table of buttons objects you can do it with circle_button
+    layer[id]:setX( layer[id]:getX()+5) -- find button in layer and changing it  x 
   end
-
-  -- Press 'c' to move the button in layer 1 to the left
+    -- press "c" to move button
   if love.keyboard.isDown("c") then
-    local layer = buttons:getLayerByID(1)
-    layer[id]:setX(layer[id]:getX() - 5)
+    local layer = buttons:getLayerByID(1) -- get layer 
+    local id = circle_button:getID() -- gettin button id 
+    -- just to show that layer it is a table of buttons objects you can do it with circle_button
+    layer[id]:setX( layer[id]:getX()-5) -- find button in layer and changing it  x 
   end
-
-  -- Press 's' to delete layer 1
-  if love.keyboard.isDown("s") then
-    if buttons:checkLayer(1) then
-      buttons:delLayer(1)
+    -- press "s" to delete layer 1
+    if love.keyboard.isDown("s") then
+      if  buttons:checkLayer(1) then
+        buttons:delLayer(1)
+      end
     end
-  end
-
-  -- Press 'x' to restore layer 1 and create a new button
-  if love.keyboard.isDown("x") then
-    if not buttons:checkLayer(1) then
-      buttons:setLayer(1)
-      circle_button = buttons:newCircle(250, 200, 40)
+    -- press "x" to restore layer 1
+    if love.keyboard.isDown("x") then
+      if not  buttons:checkLayer(1) then
+          buttons:setLayer(1) -- layer where button will create 
+          circle_button = buttons:newCircle(250,200,40)
+      end
     end
-  end
 end
-
 function love.draw()
-  -- Indicate whether layer 1 exists
-  if buttons:checkLayer(1) then
-    love.graphics.print("Layer exists", 400, 400)
+  if  buttons:checkLayer(1) then
+    love.graphics.print( "Layer exist",400,400)
   end
   buttons:draw()
 end
