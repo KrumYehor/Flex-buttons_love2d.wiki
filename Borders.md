@@ -1,5 +1,7 @@
 ### Button Border Hover Functionality
 
+**Note:** Border states change only for buttons that have border-related callbacks.
+
 - **Toggle Hover Border Calculation**
     - `buttons.enableBorderHover()`  
       Enables the calculation of hover borders for buttons.
@@ -12,7 +14,6 @@
 
     - `buttons.setBorderHoverState(state)`  
       Sets the state of the border hover calculation (boolean).
-
 ---
 
 ### Border Check Width
