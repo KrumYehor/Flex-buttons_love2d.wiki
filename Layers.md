@@ -2,6 +2,8 @@
 
 Button layers allow you to manage groups of buttons. Each layer is essentially a list where the key is the button ID and the value is the button object. Below are functions to enable, disable, retrieve, and manage layers.
 
+The `layers` table looks like `{layer_id = { btn_object, btn_object... }, layer_id = { btn_object, btn_object... }, ... }`
+
 ---
 
 #### Disable and Enable All Buttons in a Layer
@@ -12,21 +14,24 @@ Button layers allow you to manage groups of buttons. Each layer is essentially a
 - `buttons:enableLayer(layerNumber)`  
   Enables all buttons in the specified layer.
 
-```lua
-local layerNumber = 1  -- Example layer number
-buttons:disableLayer(layerNumber)  -- Disable a specific layer
-buttons:enableLayer(layerNumber)   -- Enable a specific layer
+- `buttons:getLayers()`  
+  Retrieves a table of all layers with buttons.
 
+- `buttons:getLayerByID(layerID)`  
+  Retrieves a layer table like `{ btn_object, btn_object... }`.
 
-    -- Get Layers Information
-    local layers = buttons:getLayers() -- Get a list of all layers with buttons 
-    -- return table like : { btn_object,btn_object... }... }
+- `buttons:checkLayer(layerID)`  
+  Checks if the specified layer exists.
 
-  -- Layer Management
-    local layerID = 1 -- Example layer ID.
-    local layerByID = buttons:getLayerByID(layerID) -- Get a layer by its ID if it exist.  { btn_object,btn_object... }
-    local layerCheck = buttons:checkLayer(layerID) -- Check if a layer exists.
-    buttons:delLayer(layerID) -- Delete a layer by its ID.
-    local currentLayer = buttons:getCurrentLayerID() -- Get the currently active layer id.
-    buttons:setLayer(layerID) -- Set (and create) the active layer by ID .
-Current layer uses only in creating new buttons
+- `buttons:delLayer(layerID)`  
+  Deletes the specified layer.
+
+#### Active Layer Management
+
+Active layers are used when creating new buttons.
+
+- `buttons:getCurrentLayerID()`  
+  Retrieves the active layer ID.
+
+- `buttons:setLayer(layerID)`  
+  Sets (and creates if necessary) the active layer by ID.
