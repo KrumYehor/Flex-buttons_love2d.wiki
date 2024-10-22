@@ -42,5 +42,4 @@ Throws an error if the number exceeds the maximum allowed.
  buttons:newCircle(200,400,40) -- throws error
 
 end
- end
 ```
