@@ -1,12 +1,53 @@
     
 #### Check is button has some type of fucntion
 
-`   button_object:hasBorderCallback()`
-- is button has functions that realted to border :bool
+##### Is button has functions that realted to border :bool
 
-`   button_object:hasBodyCallback()`
-- is button has funcs like hover unhover clicks that related to button body :bool
+```lua 
+button_object:hasBorderCallback()
+```
 
+##### Is button has funcs like hover unhover clicks that related to button body :bool
+```lua 
+button_object:hasBodyCallback()
+```
+
+#### Main Update Cycle Methods
+-- Executes the provided function `func` for every button across all layers, ordered by their layer ID and button ID.
+-- The function signature is:
+--     func(self, layer_key, button_id, button)
+ Where:
+
+- `self`: Refers to the main `buttons` table.
+- `layer_key`: The key of the current layer.
+- `button_id`: The identifier for the button within the layer.
+- `button`: The button object.
+
+Run the function in normal order (ascending layer and button IDs)
+
+```lua 
+buttons:mainUpdateCycle(function(self, layer_key, button_id, button) end)
+```
+
+Run the function in reverse order (descending layer and button IDs)
+```lua
+buttons:mainUpdateCycleReversed(function(self, layer_key, button_id, button) end)
+```
+
+#### Is point in button
+Checking if a point is within the button's border 
+If notScaleTranslate is true, the x and y coordinates will not be adjusted 
+to account for scaling or translation relative to the window.
+```lua
+ button_object:isPointInBorder(xm, ym, notScaleTranslate)
+```
+
+Checking if a point is within the button's body
+If notScaleTranslate is true, the x and y coordinates will not be adjusted 
+to account for scaling or translation relative to the window.
+```lua
+ button_object:isPointInBody(xm, ym, notScaleTranslate)
+```
 
 #### Example
 ``` lua
