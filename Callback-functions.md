@@ -1,9 +1,10 @@
 
 
-### Be aware
-Do not set self:del() on unhover AND hover (border and body) at one button 
-it can create stack overflow because :del() calls unhover/unhover border if button hovered 
 
+## Important Note
+**Avoid calling `self:del()` on both `unhover` and `hover` (for both border and body) within the same button.** 
+
+Doing so can lead to a stack overflow since the `:del()` method triggers the `unhover` and `unhover border` callbacks if the button is hovered. 
 
 
 ## Callback Descriptions
