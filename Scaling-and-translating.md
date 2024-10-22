@@ -17,6 +17,24 @@ buttons:setScale(x)  -- Set the scale for all buttons
 local currentScale = buttons:getScale()  -- Get the current scale value
 ```
 
+- `buttons:setTranslate(x, y)`  
+  Sets the transalting factor for all buttons.
+
+- ` buttons:getTranslate()`  
+  Retrieves the current  transalting factor for x and y.
+
+- `buttons:setTranslateX(x)`  
+  Sets the transalting factor x for all buttons.
+
+- ` buttons:getTranslateX()`  
+  Retrieves the current  transalting factor for x .
+
+- `buttons:setTranslateY(y)`  
+  Sets the transalting factor x for all buttons.
+
+- ` buttons:getTranslateY(y)`  
+  Retrieves the current  transalting factor for y.
+
 ```lua
 buttons:setTranslate(x, y)  -- Set both X and Y translation offsets
 local translate = buttons:getTranslate()  -- Get the current translation offsets
