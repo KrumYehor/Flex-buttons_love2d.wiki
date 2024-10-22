@@ -1,18 +1,30 @@
-    -- Toggle hover border calculation 
-    buttons.enableBorderHover() 
-    buttons.disableBorderHover()  
-    buttons.getBorderHoverState()  -- bool
-    buttons.setBorderHoverState( ) -- bool
+### Button Border Hover Functionality
 
+- **Toggle Hover Border Calculation**
+    - `buttons.enableBorderHover()`  
+      Enables the calculation of hover borders for buttons.
+      
+    - `buttons.disableBorderHover()`  
+      Disables the calculation of hover borders for buttons.
+    
+    - `buttons.getBorderHoverState()`  
+      Returns a boolean indicating the current state of the border hover calculation.
 
+    - `buttons.setBorderHoverState(state)`  
+      Sets the state of the border hover calculation (boolean).
 
--- set width range where border will calculated
-buttons:setBorderCheckWidht(x)
+---
 
+### Border Check Width
 
--- set width range where border will calculated
-buttons:getBorderCheckWidht(width)
- 
+- **Set Width Range for Border Calculation**
+    - `buttons:setBorderCheckWidht(x)`  
+      Sets the width range for which the border will be calculated.
+
+- **Get Current Width Range for Border Calculation**
+    - `buttons:getBorderCheckWidht()`  
+      Returns the current width range for border calculation.
+
 ### Example
 
 ```lua
