@@ -12,28 +12,38 @@ Scaling and translating affect all buttons across all layers.
 - `buttons:getScale()`  
   Retrieves the current scaling factor.
 
-```lua
-buttons:setScale(x)  -- Set the scale for all buttons
-local currentScale = buttons:getScale()  -- Get the current scale value
-```
+#### Translating
 
 - `buttons:setTranslate(x, y)`  
-  Sets the transalting factor for all buttons.
+  Sets the translating factors for all buttons.
 
-- ` buttons:getTranslate()`  
-  Retrieves the current  transalting factor for x and y.
+- `buttons:getTranslate()`  
+  Retrieves the current translating factors for `x` and `y`.
 
 - `buttons:setTranslateX(x)`  
-  Sets the transalting factor x for all buttons.
+  Sets the translating factor for `x` for all buttons.
 
-- ` buttons:getTranslateX()`  
-  Retrieves the current  transalting factor for x .
+- `buttons:getTranslateX()`  
+  Retrieves the current translating factor for `x`.
 
 - `buttons:setTranslateY(y)`  
-  Sets the transalting factor x for all buttons.
+  Sets the translating factor for `y` for all buttons.
 
-- ` buttons:getTranslateY()`  
-  Retrieves the current  transalting factor for y.
+- `buttons:getTranslateY()`  
+  Retrieves the current translating factor for `y`.
+
+#### Position Retrieval
+
+- `buttons:Translate(x, y)`  
+  Retrieves the translated `x` and `y` values.
+
+- `buttons:Scale(x, y)`  
+  Retrieves the scaled `x` and `y` values.
+
+- `buttons:TranslateScaleMouse(xm, ym)`  
+  Retrieves scaled and translated `x` and `y` for the mouse or any point on the screen.
+
+
 
 #### Example
 
