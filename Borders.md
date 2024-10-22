@@ -42,8 +42,9 @@ function love.load()
     -- Set the border check width for hover detection
     buttons:getBorderCheckWidht(50)
 
-    -- Define a border hover callback for the button
-    a:setBorderHover(function() end)
+    -- Define a border hover callback for the button. This is necessary for the border to be displayed and calculated correctly.
+   a:setBorderHover(function() end)
+
 end
 
 function love.update(dt)
