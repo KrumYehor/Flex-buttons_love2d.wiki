@@ -35,7 +35,7 @@ end
 
 ```lua
 function love.mousepressed(xm, ym, button, istouch)
-    buttons:updateMouseClick(xm, ym, button) -- Calls click callback
+    buttons:updateMouseClick(xm, ym, button, istouch) -- Calls click callback
 end
 ```
 
