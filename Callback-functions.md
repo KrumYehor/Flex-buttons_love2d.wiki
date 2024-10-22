@@ -111,3 +111,12 @@
 
         -- To remove the callback:
         button:remove"name"()
+
+----------------------------
+-------- Be aware ---------- 
+----------------------------
+-- Do not set self:del() on unhover AND hover (border and body) at one button 
+-- it can create stack overflow because :del() calls unhover/unhover border if button hovered 
+----------------------------
+--------          ---------- 
+----------------------------
