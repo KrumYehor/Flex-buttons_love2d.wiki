@@ -72,40 +72,38 @@ local newPoly = button:newPoly(x, y, vertex_table)
         Note: The 'xm' and 'ym' values are already scaled and translated, so they will always work correctly.
     ]]
 
-    -- Button State Management Methods
 
-    -- State Check Methods
-        --[[
-            Checks if the button has a hover border state.
-            @return boolean: true if the hover border state is active, false otherwise.
-            Note: Only one button can have the hover or hover border state true at a time.
-        ]]
-        button:isBorderHover()
+### Button State Management Methods
 
-        --[[
-            Checks if the button is hovered.
-            @return boolean: true if the hover state is active, false otherwise.
-            Note: Only one button can have the hover or hover border state true at a time.
-        ]]
-        button:isHover()
+#### State Check Methods
 
-        --[[
-            Checks if the button is currently pressed.
-            @return table: {1 = false, 2 = false, 3 = false} representing pressed states similar to mouse.pressed.
-        ]]
-        button:isPressed()
+#### `button:isBorderHover()`
+Checks if the button has a hover border state.
+- **Returns**: `boolean` - `true` if the hover border state is active, `false` otherwise.
+  
+  **Note**: Only one button can have the hover or hover border state active at a time.
 
-        --[[
-            Checks if the button is pressed on its border.
-            @return table: {1 = false, 2 = false, 3 = false} representing pressed states similar to mouse.pressed.
-        ]]
-        button:isBorderPressed()
+#### `button:isHover()`
+Checks if the button is hovered.
+- **Returns**: `boolean` - `true` if the hover state is active, `false` otherwise.
+  
+  **Note**: Only one button can have the hover or hover border state active at a time.
 
-        --[[
-            Gets the type of the button.
-            @return number: 1 for rectangle, 2 for circle, 3 for polygon.
-        ]]
-        button:getType()
+#### `button:isPressed()`
+Checks if the button is currently pressed.
+- **Returns**: `table` - `{1 = false, 2 = false, 3 = false}` representing pressed states similar to `mouse.pressed`.
+
+#### `button:isBorderPressed()`
+Checks if the button is pressed on its border.
+- **Returns**: `table` - `{1 = false, 2 = false, 3 = false}` representing pressed states similar to `mouse.pressed`.
+
+#### `button:getType()`
+Gets the type of the button.
+- **Returns**: `number` - `1` for rectangle, `2` for circle, `3` for polygon.
+
+
+
+
 ### Button ID and Layer Methods
 
 #### `button:getID()`
