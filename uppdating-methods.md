@@ -38,6 +38,3 @@
         buttons:updateMouseRelease(xm, ym, button)-- calls release  callbackcs
     end
 
-    -- Disable and Enable all Buttons
-    buttons:disable() -- Disable all buttons.
-    buttons:enable() -- Enable all buttons.
