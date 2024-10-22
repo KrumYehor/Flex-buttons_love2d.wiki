@@ -38,28 +38,52 @@ local currentScale = buttons:getScale()  -- Get the current scale value
 #### Example
 
 ```lua
+local btns = require("libs.buttons.buttons") -- loading library to table\
+
 function love.load()
-  bbt = require("libs.buttons.buttons") -- Load the buttons library into a table
-  bbt:setLayer(1) -- Set the layer for the next button to be created
-  bbt:toggleDebug() -- Enable debug mode to display debug data and shapes
-  bbt:newCircle(400, 400, 40) -- Create a new circle button at coordinates (400, 400) with a radius of 40
-  bbt:setLayer(2) -- Change to a different layer for subsequent button creations
-  bbt:newCircle(500, 500, 40) -- Create a second circle button at coordinates (500, 500) with a radius of 40
-end
+  btns:toggleDebug() -- several calls because debug has multiply states
+  btns:toggleDebug() 
+  btns:toggleDebug() 
+  btns:toggleDebug() -- show debug data and shapes
 
+  btns:setLayer(1) -- leayer where nex button will be created
+  btns:newCircle(200,200,40)  -- create new circle 
+  btns:setLayer(2) --btns created in different layers
+  btns:newCircle(200,300,40) -- create scond circle 
+
+  b =   btns:newCircle(200,200,20)  -- this one will stay under cursor 
+  a =   btns:newCircle(200,200,40)  -- this one will move away
+
+end
 function love.update(dt)
-  local x, y = bbt:getTranslate() -- Retrieve the current position of the button in layers
-  -- Check if the x-coordinate is less than 500; if so, move the button right by 10 units, otherwise reset its x-coordinate to -100
-  if (x < 500) then   
-    bbt:setTranslateX(x + 10)  
-  else    
-    bbt:setTranslateX(-100)  
-  end
-end
+  btns:updateMain() -- uppdate so hover works and click
+  -------
+  -- Scaling
+  local scale = btns:getScale() -- getting scale
+   -- add if scale until 1.3 then set 0
+  if(scale < 1.6 ) then   btns:setScale(scale + 0.003)  else   btns:setScale(1)   end
+  -------
+  -- translating
+  local x,y = btns:getTranslate() -- getting button position in layers 
+ -- add if x less than 500 else set translate -100
+  if(x < 200 ) then   btns:setTranslateX(x+1)  else    btns:setTranslateX(0)  end
 
+
+  xm,ym = love.mouse.getPosition()
+  a:setPosition(xm,ym) -- with out :TranslateScaleMosue wheen scale or translation changes its not works well
+
+  xm,ym = btns:TranslateScaleMosue(xm,ym) -- basicaly you can use this for any point on screen
+  b:setPosition(xm,ym) -- that one looks normal 
+
+end
 function love.draw()
-  bbt:draw() -- Render the buttons on the screen
+
+  local x,y = btns:Translate(0, 0)
+  local sc = btns:Scale(1)
+
+  love.graphics.print("translated x: " .. x .. " y: " .. y , 50,500)
+  love.graphics.print("scaled one " .. sc , 50,530)
+  
+  btns:draw()
 end
-
-
 ```
