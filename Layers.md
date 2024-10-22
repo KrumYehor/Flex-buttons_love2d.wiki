@@ -29,3 +29,4 @@ buttons:enableLayer(layerNumber)   -- Enable a specific layer
     buttons:delLayer(layerID) -- Delete a layer by its ID.
     local currentLayer = buttons:getCurrentLayerID() -- Get the currently active layer id.
     buttons:setLayer(layerID) -- Set (and create) the active layer by ID .
+Current layer uses only in creating new buttons
