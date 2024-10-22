@@ -1,6 +1,12 @@
 
--- Set and Get Maximum Quantity Layers
-buttons:setMaxQuantityLayers(x) 
+#### Max Quantity layers and buttons in layer
+
+- `buttons:setMaxQuantityLayers(x) `  
+  Set and Get Maximum Quantity Layers
+
+- `buttons:getScale()`  
+  Retrieves the current scaling factor.
+
 
 -- Set the maximum number of layers allowed.
 
