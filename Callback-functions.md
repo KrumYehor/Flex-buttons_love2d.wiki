@@ -4,9 +4,10 @@
 Do not set self:del() on unhover AND hover (border and body) at one button 
 it can create stack overflow because :del() calls unhover/unhover border if button hovered 
 
-##     Callback Descriptions
-   ## Callback Descriptions
 
+
+## Callback Descriptions
+#### All xm,ym,dx,dy in callbacks adaptated to scale and translate
 ### BorderHover
 
 ```lua
@@ -174,5 +175,5 @@ button:setWhilePressed(function ()
 end)
 
 -- To remove the callback:
-button:remove"name"()
+button:removeWhilePressed()
 ```
