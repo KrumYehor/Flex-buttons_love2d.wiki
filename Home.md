@@ -3,7 +3,7 @@
 This library provides functionality for managing interactive buttons.  
 It supports three shapes: rectangles, circles, and polygons, and includes methods for handling 
 events such as mouse movements, clicks, and state updates. Additionally, it allows for 
-translating all layers and scaling, providing flexible positioning and sizing of buttons.
+translating and scaling, providing flexible positioning and sizing of buttons.
 
 ### Features:
 - **Layer System**: The library implements a layer system where buttons are organized by layers. 
