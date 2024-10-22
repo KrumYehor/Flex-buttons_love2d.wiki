@@ -1,23 +1,29 @@
 ### Creating Buttons
 
 Create a circular button at position `(x, y)` with a specified radius:
-local buttonCircle = buttons:newCircle(x, y, radius)
-
+```lua
+buttons:newCircle(x, y, radius)
+```
 Create a rectangular button at position `(x, y)` with specified width `(w)` and height `(h)`.
 -- Note: Both width and height must be non-negative; otherwise, an error will be thrown.
-local buttonRect = buttons:newRect(x, y, w, height)
+```lua
+buttons:newRect(x, y, w, height)
+```
+Create a polygonal button at position `(x, y)` using the table:
+```lua
+buttons:newPoly(x, y, { 0, 0, 10, 0, 10, 10, 0, 10 })
+```
+Delete button 
+```lua
+button:del()
+```
 
-Define a table of vertices for a polygon button. The format is `{x1, y1, x2, y2, x3, y3, ..., xn, yn}`:
-local vertex_table = { 0, 0, 10, 0, 10, 10, 0, 10 }
-
-Create a polygonal button at position `(x, y)` using the defined vertex table:
-local newPoly = buttons:newPoly(x, y, vertex_table)
 
 ### Button Properties Overview
 
 Each button has the following properties:
 
-- **BORDER STATES**: Works only if the button has one of the callbacks.
+- **BORDER STATES**: Works only if the button has one of the border callbacks.
 
 - **IsBorderDown**: A table indicating the pressed state of the button's border.
   - `[1]`: State for the left border (0 = not pressed, 1 = pressed)
@@ -58,9 +64,8 @@ Each button has the following properties:
   - `2`: Circle
   - `3`: Polygon
 
-You can access and modify these properties using the provided methods in the library.
 
-button:del() -- deletes button 
+
 
 -- Important: Callbacks will not function unless updateMain() is invoked.
 -- In every callback, the button object is accessible as 'self'. you also can access the main table by using self.buttons  (self.buttons == buttons)
