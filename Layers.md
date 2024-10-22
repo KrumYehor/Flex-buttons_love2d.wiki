@@ -34,4 +34,4 @@ Active layers are used when creating new buttons.
   Retrieves the active layer ID.
 
 - `buttons:setLayer(layerID)`  
-  Sets (and creates if necessary) the active layer by ID. Default is 1
+  Sets (and creates if necessary) the active layer by ID. Default is 1.
