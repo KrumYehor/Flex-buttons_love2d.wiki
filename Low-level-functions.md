@@ -1,42 +1,79 @@
-    --this function will be caled whith every existing button in normal order by layers and buttons id and reversed whith 
-    -- self here is the main table buttons
+    
+#### Check is button has some type of fucntion
 
-    -- This function will be called for every existing button in normal order by layers and button IDs.
-    -- The function signature is:
-    --     func(self, layer_key, button_id, button)
-    -- where `self` refers to the main buttons table, `layer_key` is the key of the current layer, 
-    -- `button_id` is the identifier for the button, and `button` is the button object itself.
+`   button_object:hasBorderCallback()`
+- is button has functions that realted to border :bool
 
-    for_buttons = func(self  ,layer_key,buttons_id,button )
+`   button_object:hasBodyCallback()`
+- is button has funcs like hover unhover clicks that related to button body :bool
 
-    -- Main Update Cycle Methods
-    buttons:mainUpdateCycle(for_buttons)       
-    buttons:mainUpdateCycleReversed(for_buttons) 
 
-    -- Checking if a point is within the button's border 
-    -- If notScaleTranslate is true, the x and y coordinates will not be adjusted 
-    -- to account for scaling or translation relative to the window.
-    button:isPointInBorder(xm, ym, notScaleTranslate)
+#### Example
+``` lua
+local buttons = require("libs.buttons.buttons") -- Load the buttons library into the 'buttons' table
+local circle_button
 
-    -- Checking if a point is within the button's body
-    -- If notScaleTranslate is true, the x and y coordinates will not be adjusted 
-    -- to account for scaling or translation relative to the window.
-    button:isPointInBody(xm, ym, notScaleTranslate)
+function love.load()
+  -- Toggle debug mode twice to show figures and borders
+  buttons:toggleDebug()
+  buttons:toggleDebug()
+  
+  -- Create circular buttons with specific coordinates and radius
+  a = buttons:newCircle(500, 50, 40)
+  b = buttons:newCircle(500, 130, 40)
+  c = buttons:newCircle(500, 210, 40)
+  d = buttons:newCircle(500, 290, 40)
 
----------------------
--- Check is button has some type of fucntion
----------------------
--- is button has functions that realted to border :bool
----@return boolean
-function buttons.methods:hasBorderCallback()
-    if (self.BorderUnHover or  self.WhileBorderHover or  self.BorderHover or self.ClickBorder or self.WhileBorderPressed  or self.ReleaseBorder or self.Scroll ) then return true end
+  print (tostring(a:hasBorderCallback())) --false
+
+  -- Set the hover callback for each button; the border only reacts if a callback exists
+  buttons:mainUpdateCycle(
+    function (self, layer_key, button_id, button)
+      button:setBorderHover(function() end)
+    end
+  )
+
+  print (tostring(a:hasBodyCallback())) -- false
+  print (tostring(a:hasBorderCallback())) -- true
+
+  a:setHover(function ()end)
+  print (tostring(a:hasBodyCallback()))-- true
+  -- Coordinates for the point where buttons will be deleted
+  xm, ym = 500, 500
 end
--- is button has funcs like hover unhover clicks that related to button body :bool
----@return boolean
-function buttons.methods:hasBodyCallback()
-    if (self.UnHover or  self.WhileHover or  self.BorderHover  or  self.Hover or self.Click  or self.WhilePressed or self.Release) then
-        return true
-    end-- while pressed 
+
+function love.update(dt)
+  -- Update buttons to enable hover functionality
+  buttons:updateMain()
 end
 
-----------
+function love.draw()
+  -- Draw buttons along with their borders
+  buttons:draw()
+
+  -- Draw the point that will be used to check button deletion
+  love.graphics.setPointSize(5)
+  love.graphics.points(xm, ym)
+
+  -- Move buttons downward and delete them if they overlap the point
+  buttons:mainUpdateCycle(
+    function (self, layer_key, button_id, button)
+      button:setY(button:getY() + 0.8)
+      if button:isPointInBody(xm, ym) then
+        button:del()
+      end
+    end
+  )
+  -- Increase button radius and decrease it if the point overlaps the button border
+  buttons:mainUpdateCycleReversed(
+    function (self, layer_key, button_id, button)
+      button:setRadius(button:getRadius() + 0.05)
+      if button:isPointInBorder(xm, ym) then
+        button:setRadius(button:getRadius() - 0.75)
+      end
+    end
+  )
+end
+
+
+```
