@@ -1,76 +1,70 @@
-  
+### Creating Buttons
 
-Create a circular button at position (x, y) with a specified radius.
+Create a circular button at position `(x, y)` with a specified radius:
+local buttonCircle = buttons:newCircle(x, y, radius)
 
-`  local buttonCircle = buttons:newCircle(x, y, radius)`
-
--- Create a rectangular button at position (x, y) with specified width (w) and height (h).
+Create a rectangular button at position `(x, y)` with specified width `(w)` and height `(h)`.
 -- Note: Both width and height must be non-negative; otherwise, an error will be thrown.
 local buttonRect = buttons:newRect(x, y, w, height)
 
--- Define a table of vertices for a polygon button.
--- The format is {x1, y1, x2, y2, x3, y3, ..., xn,` `yn}.
+Define a table of vertices for a polygon button. The format is `{x1, y1, x2, y2, x3, y3, ..., xn, yn}`:
 local vertex_table = { 0, 0, 10, 0, 10, 10, 0, 10 }
 
--- Create a polygonal button at position (x, y) using the defined vertex table.
-local newPoly = button:newPoly(x, y, vertex_table)
+Create a polygonal button at position `(x, y)` using the defined vertex table:
+local newPoly = buttons:newPoly(x, y, vertex_table)
 
+### Button Properties Overview
 
- -- Button Properties Overview
+Each button has the following properties:
 
-    -- Each button has the following properties:
+- **BORDER STATES**: Works only if the button has one of the callbacks.
 
-    -- BORDER STATES works only if button has one fo the callbacks 
+- **IsBorderDown**: A table indicating the pressed state of the button's border.
+  - `[1]`: State for the left border (0 = not pressed, 1 = pressed)
+  - `[2]`: State for the top border
+  - `[3]`: State for the right border
+  Example: If `IsBorderDown[1]` is `1`, it means the left border is currently pressed.
 
-    -- IsBorderDown: A table indicating the pressed state of the button's border.
-    --   - [1]: State for the left border (0 = not pressed, 1 = pressed)
-    --   - [2]: State for the top border
-    --   - [3]: State for the right border
-    -- Example: If IsBorderDown[1] is 1, it means the left border is currently pressed.
+- **IsBorderHover**: A boolean indicating whether the mouse is hovering over the button's border.
+  - `true`: The mouse is hovering over the border, triggering border hover events.
+  - `false`: The mouse is not hovering over the border.
 
-    -- IsBorderHover: A boolean indicating whether the mouse is hovering over the button's border.
-    --   - true: The mouse is hovering over the border, triggering border hover events.
-    --   - false: The mouse is not hovering over the border.
+- **IsDown**: A table indicating whether the button is currently pressed.
+  - `[1]`: State for the left mouse button (0 = not pressed, 1 = pressed)
+  - `[2]`: State for the right mouse button
+  - `[3]`: State for the middle mouse button
+  Example: If `IsDown[1]` is `1`, it means the left mouse button is currently pressed.
 
-    -- IsDown: A table indicating whether the button is currently pressed.
-    --   - [1]: State for the left mouse button (0 = not pressed, 1 = pressed)
-    --   - [2]: State for the right mouse button
-    --   - [3]: State for the middle mouse button
-    -- Example: If IsDown[1] is 1, it means the left mouse button is currently pressed.
+- **Disabled**: A boolean indicating whether the button is disabled.
+  - `true`: The button is disabled and will not respond to interactions.
+  - `false`: The button is active and can respond to interactions.
 
-    -- Disabled: A boolean indicating whether the button is disabled.
-    --   - true: The button is disabled and will not respond to interactions.
-    --   - false: The button is active and can respond to interactions.
+- **IsHover**: A boolean indicating whether the mouse is currently hovering over the button.
+  - `true`: The mouse is hovering over the button, triggering hover-related events.
+  - `false`: The mouse is not hovering over the button.
 
-    -- IsHover: A boolean indicating whether the mouse is currently hovering over the button.
-    --   - true: The mouse is hovering over the button, triggering hover-related events.
-    --   - false: The mouse is not hovering over the button.
+- **layer**: The current layer of the button, determining its priority in event handling.
+  - Lower layer IDs have higher priority over higher layer IDs.
 
-    -- layer: The current layer of the button, determining its priority in event handling.
-    --   - Lower layer IDs have higher priority over higher layer IDs.
+- **id**: A unique identifier for the button, used for distinguishing it from other buttons.
+  - The id also functions as a priority; lower id values indicate higher priority in event processing.
 
-    -- id: A unique identifier for the button, used for distinguishing it from other buttons.
-    --   - The id also functions as a priority; lower id values indicate higher priority in event processing.
+- **x**: The x-coordinate of the button's position in the graphical interface.
 
-    -- x: The x-coordinate of the button's position in the graphical interface.
+- **y**: The y-coordinate of the button's position in the graphical interface.
 
-    -- y: The y-coordinate of the button's position in the graphical interface.
+- **type**: A number representing the type of the button, indicating its shape.
+  - `1`: Rectangle
+  - `2`: Circle
+  - `3`: Polygon
 
-    -- type: A number representing the type of the button, indicating its shape.-
-        -- - 1: Rectangle
-        -- - 2: Circle
-        -- - 3: Polygon
-    ----------------------------------------    
-    -- You can access and modify these properties using the provided methods in the library.
+You can access and modify these properties using the provided methods in the library.
 
+button:del() -- deletes button 
 
-    button:del() -- deletes button 
-
-    --[[ 
-        Important: Callbacks will not function unless updateMain() is invoked.
-        In every callback, the button object is accessible as 'self'. you also can acces main table by using self.buttons  (self.buttons == buttons)
-        Note: The 'xm' and 'ym' values are already scaled and translated, so they will always work correctly.
-    ]]
+-- Important: Callbacks will not function unless updateMain() is invoked.
+-- In every callback, the button object is accessible as 'self'. you also can access the main table by using self.buttons  (self.buttons == buttons)
+-- Note: The 'xm' and 'ym' values are already scaled and translated, so they will always work correctly.
 
 
 ### Button State Management Methods
