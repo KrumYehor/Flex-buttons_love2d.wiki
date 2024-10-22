@@ -35,6 +35,15 @@ Active layers are used when creating new buttons.
 
 - `buttons:setLayer(layerID)`  
   Sets (and creates if necessary) the active layer by ID. Default is 1.
+
+#### Disable and Enable all Buttons in all layers
+- `buttons:disable()`  
+   Disable all buttons.
+- `buttons:enable()` 
+   Enable all buttons.
+
+
+
 #### Example
 
 
