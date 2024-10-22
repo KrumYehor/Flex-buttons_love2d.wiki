@@ -19,52 +19,6 @@ button:del()
 ```
 
 
-### Button Properties Overview
-
-Each button has the following properties:
-
-- **STATES**: Works only if the button has one of the state-related callbacks.
-
-- **IsBorderDown**: A table indicating the pressed state of the button's border.
-  - `[1]`: State for the left border (0 = not pressed, 1 = pressed)
-  - `[2]`: State for the top border
-  - `[3]`: State for the right border
-  Example: If `IsBorderDown[1]` is `1`, it means the left border is currently pressed.
-
-- **IsBorderHover**: A boolean indicating whether the mouse is hovering over the button's border.
-  - `true`: The mouse is hovering over the border, triggering border hover events.
-  - `false`: The mouse is not hovering over the border.
-
-- **IsDown**: A table indicating whether the button is currently pressed.
-  - `[1]`: State for the left mouse button (0 = not pressed, 1 = pressed)
-  - `[2]`: State for the right mouse button
-  - `[3]`: State for the middle mouse button
-  Example: If `IsDown[1]` is `1`, it means the left mouse button is currently pressed.
-
-- **Disabled**: A boolean indicating whether the button is disabled.
-  - `true`: The button is disabled and will not respond to interactions.
-  - `false`: The button is active and can respond to interactions.
-
-- **IsHover**: A boolean indicating whether the mouse is currently hovering over the button.
-  - `true`: The mouse is hovering over the button, triggering hover-related events.
-  - `false`: The mouse is not hovering over the button.
-
-- **layer**: The current layer of the button, determining its priority in event handling.
-  - Lower layer IDs have higher priority over higher layer IDs.
-
-- **id**: A unique identifier for the button, used for distinguishing it from other buttons.
-  - The id also functions as a priority; lower id values indicate higher priority in event processing.
-
-- **x**: The x-coordinate of the button's position in the graphical interface.
-
-- **y**: The y-coordinate of the button's position in the graphical interface.
-
-- **type**: A number representing the type of the button, indicating its shape.
-  - `1`: Rectangle
-  - `2`: Circle
-  - `3`: Polygon
-
-
 ### Button State Management Methods
 
 #### State Check Methods
