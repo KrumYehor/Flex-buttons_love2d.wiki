@@ -58,14 +58,14 @@
 
         -- Click & release Callbacks (Requires updateMouseClick)
 
-        -- BorderClick(self, xm, ym, button)
+        -- BorderClick(self, xm, ym, button,istouch)
         -- Called once when the mouse clicks on the button border.
         button:setBorderClick(function (self,xm, ym, button)
             -- Example: Trigger action when clicking the border
             print("Clicked on button border.")
         end)
 
-        -- Click(self, xm, ym, button)
+        -- Click(self, xm, ym, button,istouch)
         -- Called once when the mouse clicks inside the button.
         button:setClick(function (self,xm, ym, button)
             -- Example: Trigger action when clicking inside the button
