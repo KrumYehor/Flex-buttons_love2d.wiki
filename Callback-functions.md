@@ -107,9 +107,9 @@ Failing to do so will lead to errors, and the functions will not work properly w
 #### BorderClick
 
 ```lua
--- BorderClick(self, xm, ym, button, istouch, presses )
+-- ClickBorder(self, xm, ym, button, istouch, presses )
 -- Called once when the mouse clicks on the button border.
-button:setBorderClick(function (self, xm, ym, button)
+button:setClickBorder(function (self, xm, ym, button)
     -- Example: Trigger action when clicking the border
     print("Clicked on button border.")
 end)
@@ -137,12 +137,12 @@ button:setRelease(function (self, xm, ym, button)
 end)
 ```
 
-#### BorderRelease
+#### ReleaseBorder
 
 ```lua
--- BorderRelease(self, xm, ym, button, istouch, presses )
+-- ReleaseBorder(self, xm, ym, button, istouch, presses )
 -- Called once when the mouse releases a button on the button's border.
-button:setBorderRelease(function (self, xm, ym, button)
+button:setReleaseBorder(function (self, xm, ym, button)
     -- Example: Trigger action when release occurs on the border
     print("Released on button border.")
 end)
