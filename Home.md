@@ -80,5 +80,5 @@ translating and scaling, providing flexible positioning and sizing of buttons.
 
 
 ------------------------------------------
-###Built with love (and a bit of madness) for Love2D 11.5
+### Built with love (and a bit of madness) for Love2D 11.5
 
