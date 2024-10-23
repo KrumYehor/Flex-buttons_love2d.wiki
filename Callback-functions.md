@@ -107,7 +107,7 @@ Failing to do so will lead to errors, and the functions will not work properly w
 #### BorderClick
 
 ```lua
--- BorderClick(self, xm, ym, button, istouch)
+-- BorderClick(self, xm, ym, button, istouch, presses )
 -- Called once when the mouse clicks on the button border.
 button:setBorderClick(function (self, xm, ym, button)
     -- Example: Trigger action when clicking the border
@@ -118,7 +118,7 @@ end)
 #### Click
 
 ```lua
--- Click(self, xm, ym, button, istouch)
+-- Click(self, xm, ym, button, istouch, presses )
 -- Called once when the mouse clicks inside the button.
 button:setClick(function (self, xm, ym, button)
     -- Example: Trigger action when clicking inside the button
