@@ -34,6 +34,12 @@ Run the function in reverse order (descending layer and button IDs)
 buttons:mainUpdateCycleReversed(function(self, layer_key, button_id, button) end)
 ```
 
+Run the function in random order for each existing button
+```lua
+buttons:mainUpdateCycleUnsorted(function(self, layer_key, button_id, button) end)
+```
+
+
 #### Is point in button
 Checking if a point is within the button's border 
 If notScaleTranslate is true, the x and y coordinates will not be adjusted 
