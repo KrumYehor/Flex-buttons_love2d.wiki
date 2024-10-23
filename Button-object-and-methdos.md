@@ -107,7 +107,7 @@ Sets the vertices of the button (for polygon types).
   - `vertex` (`table`): A table containing the new vertices for the button.
 
 
-### Size Methods for polygons
+### Size Methods for rectangles
 
 #### `button:getSize()`
 Gets the size of the button.
