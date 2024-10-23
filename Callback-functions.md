@@ -129,7 +129,7 @@ end)
 #### Release
 
 ```lua
--- Release(self, xm, ym, button)
+-- Release(self, xm, ym, button, istouch, presses )
 -- Called once when the mouse releases a button inside the button's area.
 button:setRelease(function (self, xm, ym, button)
     -- Example: Trigger action when the button is released
@@ -140,7 +140,7 @@ end)
 #### BorderRelease
 
 ```lua
--- BorderRelease(self, xm, ym, button)
+-- BorderRelease(self, xm, ym, button, istouch, presses )
 -- Called once when the mouse releases a button on the button's border.
 button:setBorderRelease(function (self, xm, ym, button)
     -- Example: Trigger action when release occurs on the border
