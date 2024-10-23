@@ -33,46 +33,50 @@ translating and scaling, providing flexible positioning and sizing of buttons.
 
 #### Example
 ```lua
-
 local buttons = require("libs.buttons.buttons") -- Load the buttons library into the 'buttons' table
 
 function love.load()
     -- Toggle debug mode twice to show figures and borders
     buttons:toggleDebug()
     buttons:toggleDebug()
-    --cretate button circle with radius 40
+    
+    -- Create a circular button with a radius of 40 at coordinates (500, 350)
     local circle = buttons:newCircle(500, 350, 40)
-    --cretate button rectangele width 200 height 100
-    local rect = buttons:newRect(500, 450, 200,100)
-    --cretate button polygon
-    local poly = buttons:newPoly(500,650,{0,0,80,80,160,0} )
+    
+    -- Create a rectangular button with width 200 and height 100 at coordinates (500, 450)
+    local rect = buttons:newRect(500, 450, 200, 100)
+    
+    -- Create a polygon button with vertices at specified coordinates
+    local poly = buttons:newPoly(500, 650, {0, 0, 80, 80, 160, 0})
 
-    -- Define a border hover callback for the button
-    circle:setClick(function() print("Hello buttons circle")end)
-    poly:setClick  (function() print("Hello buttons poly")end)
-    rect:setClick  (function() print("Hello buttons rect")end)
+    -- Define click callbacks for the buttons
+    circle:setClick(function() print("Circle button clicked!") end)
+    rect:setClick(function() print("Rectangle button clicked!") end)
+    poly:setClick(function() print("Polygon button clicked!") end)
 end
 
 function love.update(dt)
-    -- Update buttons to enable hover functionality
+    -- Update button states to enable hover and interaction functionality
     buttons:updateMain()
 end
 
 function love.draw()
-    -- Draw all buttons
+    -- Draw all buttons on the screen
     buttons:draw()
 end
 
-function love.mousepressed( x, y, button, istouch, presses ) 
-  -- updating mouse click 
-  buttons:updateMouseClick( x, y, button, istouch, presses ) 
+function love.mousepressed(x, y, button, istouch, presses)
+    -- Handle mouse click events by updating button states
+    buttons:updateMouseClick(x, y, button, istouch, presses)
 end
-function love.mousereleased( x, y, button, istouch, presses) 
-  -- updating mouse release. Click without release will not work correct
-  buttons:updateMouseRelease( x, y, button, istouch, presses ) 
+
+function love.mousereleased(x, y, button, istouch, presses)
+    -- Handle mouse release events (must be paired with a click event for proper functionality)
+    buttons:updateMouseRelease(x, y, button, istouch, presses)
 end
+
 ```
 
 ------------------------------------------
-_Built with love (and a bit of madness) for Love2D 11.5_
-------------------------------------------
+###Built with love (and a bit of madness) for Love2D 11.5
+
