@@ -31,7 +31,7 @@ translating and scaling, providing flexible positioning and sizing of buttons.
 - **WhileMoves(self, xm, ym, dx, dy, istouch)**: Called every time the mouse moves.
 - **Scroll(dxm, dym)**: Called every time the user scrolls, capturing the scroll direction and amount.
 
-#### Example
+#### Hello world
 ```lua
 local buttons = require("libs.buttons.buttons") -- Load the buttons library into the 'buttons' table
 
