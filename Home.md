@@ -1,5 +1,5 @@
 ## buttons Library Overview
-# add hello script
+
 This library provides functionality for managing interactive buttons.  
 It supports three shapes: rectangles, circles, and polygons, and includes methods for handling 
 events such as mouse movements, clicks, and state updates. Additionally, it allows for 
@@ -30,6 +30,48 @@ translating and scaling, providing flexible positioning and sizing of buttons.
 - **BorderRelease(self, xm, ym, button)**: Called once when the mouse releases a button on the button's border.
 - **WhileMoves(self, xm, ym, dx, dy, istouch)**: Called every time the mouse moves.
 - **Scroll(dxm, dym)**: Called every time the user scrolls, capturing the scroll direction and amount.
+
+#### Example
+```lua
+
+local buttons = require("libs.buttons.buttons") -- Load the buttons library into the 'buttons' table
+
+function love.load()
+    -- Toggle debug mode twice to show figures and borders
+    buttons:toggleDebug()
+    buttons:toggleDebug()
+    --cretate button circle with radius 40
+    local circle = buttons:newCircle(500, 350, 40)
+    --cretate button rectangele width 200 height 100
+    local rect = buttons:newRect(500, 450, 200,100)
+    --cretate button polygon
+    local poly = buttons:newPoly(500,650,{0,0,80,80,160,0} )
+
+    -- Define a border hover callback for the button
+    circle:setClick(function() print("Hello buttons circle")end)
+    poly:setClick  (function() print("Hello buttons poly")end)
+    rect:setClick  (function() print("Hello buttons rect")end)
+end
+
+function love.update(dt)
+    -- Update buttons to enable hover functionality
+    buttons:updateMain()
+end
+
+function love.draw()
+    -- Draw all buttons
+    buttons:draw()
+end
+
+function love.mousepressed( x, y, button, istouch, presses ) 
+  -- updating mouse click 
+  buttons:updateMouseClick( x, y, button, istouch, presses ) 
+end
+function love.mousereleased( x, y, button, istouch, presses) 
+  -- updating mouse release. Click without release will not work correct
+  buttons:updateMouseRelease( x, y, button, istouch, presses ) 
+end
+```
 
 ------------------------------------------
 _Built with love (and a bit of madness) for Love2D 11.5_
